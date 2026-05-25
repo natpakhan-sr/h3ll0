@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>รายงาน IP ของผู้เยี่ยมชม</h1>
+      <p><a href="/admin/logout">ออกจากระบบ</a></p>
+      <table>
+        <thead>
+          <tr>
+            <th>เวลา (UTC)</th>
+            <th>IP</th>
+            <th>Path</th>
+            <th>User-Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+            <tr>
+              <td>{{ log.time }}</td>
+              <td>{{ log.ip }}</td>
+              <td>{{ log.path }}</td>
+              <td>{{ log.user_agent }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>

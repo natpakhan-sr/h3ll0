@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>เข้าสู่ระบบ Admin</h1>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+      <form method="POST">
+        <label>ชื่อผู้ใช้</label>
+        <input type="text" name="username" required>
+        <label>รหัสผ่าน</label>
+        <input type="password" name="password" required>
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </body>
+</html>
